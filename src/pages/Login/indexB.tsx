@@ -24,12 +24,12 @@ const LoginB: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const usuarioUrl = params.get("usuario");
 
-    console.log(usuarioUrl);
+    
     const keyUrl = params.get("key");
 
     if (!usuarioUrl || !keyUrl) {
       navigate('/login');
-      return;
+      return Swal.fire({ html: '<p>usuario incorrecto</p> <br> <strong>#RojotúViveTuEscencia</strong>', icon: 'info', confirmButtonColor: "#E31A2A" });
     }
 
     const url = getApuUrl("/authUser_B");
@@ -39,7 +39,7 @@ const LoginB: React.FC = () => {
       key: keyUrl
     });
 
-    console.log(encryptData(usuarioUrl).data)
+    
 
     const requestOptions = {
             method: "POST",
@@ -59,7 +59,7 @@ const LoginB: React.FC = () => {
                       dispatch(resetcart())
       
                       if (code !== 200) {
-                          setBackendResponse(data);
+                          return Swal.fire({ html: '<p>usuario incorrecto</p> <br> <strong>#RojotúViveTuEscencia</strong>', icon: 'info', confirmButtonColor: "#E31A2A" });
                       }
       
                       if(!data?.is_editable || data?.is_editable === 0){
