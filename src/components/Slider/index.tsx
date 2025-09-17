@@ -155,7 +155,7 @@ const Slider: React.FC<CarruselProps> = ({ direction, slidesPerView }) => {
 }
 
 
-const SliderSwiperBack = ({ product }: { product: LookBook }) => {
+/*const SliderSwiperBack = ({ product }: { product: LookBook }) => {
 
     const [imageSrc, setImageSrc] = useState("");
 
@@ -188,9 +188,92 @@ const SliderSwiperBack = ({ product }: { product: LookBook }) => {
             />
         </a>
     </>
-}
+}*/
 
-const SliderSwiperFront = ({ product }: { product: any }) => {
+const SliderSwiperBack = ({ product }: { product: LookBook }) => {
+    const [imageSrc, setImageSrc] = useState("");
+
+    useEffect(() => {
+        const loadImage = async () => {
+            try {
+                const image = { default: `/plp/${product.ubicacion_archivo}` } as { default: string };
+                setImageSrc(image.default);
+            } catch (error) {
+                const image = { default: "/plp/no-image.jpg" } as { default: string };
+                setImageSrc(image.default);
+            }
+        };
+
+        loadImage();
+    }, [product.ubicacion_archivo]);
+
+    return (
+        <>
+            <a
+                href="#"
+                className={`${CustomClass({
+                    component,
+                    version,
+                    customClass: "slider-swiper-link",
+                })} ${CustomClass({
+                    component,
+                    version,
+                    customClass: "slider-swiper-link-back",
+                })}`}
+            >
+                {product.referencia_otro && (
+                    <Badge
+                        component={component}
+                        version={version}
+                        numberButton={1}
+                        id={product.referencia_otro}
+                    />
+                )}
+                {product.referencia_prenda_superior && (
+                    <Badge
+                        component={component}
+                        version={version}
+                        numberButton={2}
+                        id={product.referencia_prenda_superior}
+                    />
+                )}
+                {product.referencia_prenda_inferior && (
+                    <Badge
+                        component={component}
+                        version={version}
+                        numberButton={3}
+                        id={product.referencia_prenda_inferior}
+                    />
+                )}
+                <img
+                    src={imageSrc}
+                    loading="eager"
+                    alt={
+                        product.id +
+                        "-" +
+                        product.referencia_prenda_superior +
+                        "-" +
+                        product.referencia_prenda_inferior +
+                        "-" +
+                        product.referencia_otro
+                    }
+                    className={CustomClass({
+                        component,
+                        version,
+                        customClass: "slider-swiper-image",
+                    })}
+                    crossOrigin="anonymous"
+                />
+            </a>
+        </>
+    );
+};
+
+
+
+
+
+/*const SliderSwiperFront = ({ product }: { product: any }) => {
 
     const [showQuickView, setshowQuickView] = useState(false);
 
@@ -227,7 +310,91 @@ const SliderSwiperFront = ({ product }: { product: any }) => {
             <QuickView products={productQuickView} setproductQuickView={setproductQuickView} />
         )}
     </>
-}
+}*/
+
+const SliderSwiperFront = ({ product }: { product: any }) => {
+    const [showQuickView, setshowQuickView] = useState(false);
+    const [productQuickView, setproductQuickView] = useState<Product>({} as Product);
+    const [imageSrc, setImageSrc] = useState("/plp/no-image.jpg");
+
+    useEffect(() => {
+        const loadImage = async () => {
+            try {
+                const imagePath = `/plp/${product.ubicacion_archivo}`;
+                const response = await fetch(imagePath, { method: "HEAD" });
+
+                if (response.ok) {
+                    setImageSrc(imagePath);
+                } else {
+                    setImageSrc("/plp/no-image.jpg");
+                }
+            } catch {
+                setImageSrc("/plp/no-image.jpg");
+            }
+        };
+
+        if (product?.ubicacion_archivo) {
+            loadImage();
+        } else {
+            setImageSrc("/plp/no-image.jpg");
+        }
+    }, [product?.ubicacion_archivo]);
+
+    return (
+        <>
+            <button
+                onClick={() => {
+                    setproductQuickView({
+                        ...product,
+                        referencia_prenda_superior: product.referencia_prenda_superior,
+                        id_prenda_inferior: product.id_prenda_inferior,
+                        id_prenda_otro: product.id_prenda_otro,
+                    });
+                    setshowQuickView(true);
+                }}
+                className={`${CustomClass({
+                    component,
+                    version,
+                    customClass: "slider-swiper-link",
+                })} ${CustomClass({
+                    component,
+                    version,
+                    customClass: "slider-swiper-link-front",
+                })}`}
+                type="button"
+            >
+                <img
+                    src={imageSrc}
+                    loading="eager"
+                    alt={
+                        product.id +
+                        "-" +
+                        product.referencia_prenda_superior +
+                        "-" +
+                        product.referencia_prenda_inferior +
+                        "-" +
+                        product.referencia_otro
+                    }
+                    className={CustomClass({
+                        component,
+                        version,
+                        customClass: "slider-swiper-image",
+                    })}
+                    crossOrigin="anonymous"
+                />
+            </button>
+
+            {showQuickView && Object.keys(productQuickView).length > 0 && (
+                <QuickView
+                    products={productQuickView}
+                    setproductQuickView={setproductQuickView}
+                />
+            )}
+        </>
+    );
+};
+
+
 
 
 export default Slider;

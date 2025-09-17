@@ -93,7 +93,7 @@ const QuickView: React.FC<QuickViewProps> = ({ products, setproductQuickView }) 
     }, [])
 
 
-    useEffect(() => {
+/*    useEffect(() => {
         const loadImages = async () => {
             try {
                 // Cargar la imagen principal
@@ -131,8 +131,51 @@ const QuickView: React.FC<QuickViewProps> = ({ products, setproductQuickView }) 
             loadImages();
         }
 
-    }, [refetch, product]);
+    }, [refetch, product]);*/
 
+
+useEffect(() => {
+    const loadImages = async () => {
+        try {
+            // Cargar la imagen principal
+            const mainPath = `/plp/${product.ubicacion_archivo}`;
+            const mainImage = { default: mainPath }; // simulamos respuesta de import()
+
+            setImageSrc(mainImage.default);
+
+            // Cargar las imágenes adicionales
+            const imagePromises = product.detalles?.map(async (detalle) => {
+                const nameImage = Object.values(detalle)[0];
+                const imgPath = `/plp/${nameImage}`;
+                const image = { default: imgPath }; // igual que import()
+                return image.default;
+            });
+
+            let resolvedImages: any = [];
+
+            if (product.detalles) {
+                resolvedImages = await Promise.all(imagePromises);
+            }
+
+            setImages([mainImage.default, ...resolvedImages]);
+
+        } catch (error) {
+            try {
+                // En caso de error, cargar la imagen por defecto
+                const fallbackImage = { default: "/plp/no-image.jpg" };
+                setImageSrc(fallbackImage.default);
+                setImages([fallbackImage.default]);
+            } catch (fallbackError) {
+                console.log("Error al intentar cargar la imagen por defecto");
+            }
+        }
+    };
+
+    if (product) {
+        loadImages();
+    }
+
+}, [refetch, product]);
 
 
     return ReactDOM.createPortal(
