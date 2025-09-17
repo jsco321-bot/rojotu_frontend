@@ -51,7 +51,7 @@ const Card: React.FC<CardProps> = ({ product, showSizes, showQuickView, index, i
         }
     };
     // product.ubicacion_archivo && product.ubicacion_archivo.endsWith('.jpg') ? product.ubicacion_archivo : NOFOUNDIMAGE
-
+/*
     useEffect(() => {
         const loadImage = async () => {
             try {
@@ -65,6 +65,24 @@ const Card: React.FC<CardProps> = ({ product, showSizes, showQuickView, index, i
         };
 
         loadImage();
+    }, [product.ubicacion_archivo]);*/
+
+    useEffect(() => {
+    const loadImage = async () => {
+        try {
+            const imagePath = `/plp/${product.ubicacion_archivo}`;
+            const img = new Image();
+
+            img.onload = () => setImageSrc(imagePath);
+            img.onerror = () => setImageSrc("/plp/no-image.jpg");
+
+            img.src = imagePath;
+        } catch (error) {
+            setImageSrc("/plp/no-image.jpg");
+          }
+        };
+
+    loadImage();
     }, [product.ubicacion_archivo]);
 
 
