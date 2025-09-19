@@ -28,7 +28,7 @@ const BuyButton = () => {
 
         Swal.fire({
             title: "¡Importante!",
-            html: `Te informamos que una vez realizado el pedido, este no podrá ser modificado. <br> <br> Tienes hasta el 22 de septiembre para enviar tu pedido final.`,
+            html: `Te informamos que una vez realizado el pedido, este no podrá ser modificado.<br> <br> Envía el pedido cuando este seguro. <br> <br> Tienes hasta el 30 de septiembre para enviar tu pedido final.`,
             showDenyButton: true,
             showCancelButton: false,
             confirmButtonText: "Confirmar pedido",
@@ -54,12 +54,12 @@ const BuyButton = () => {
                         .then(({ code }) => {
 
                             if (code === 201) {
-                                return Swal.fire({ title: '¡Tu pedido ha sido enviado exitosamente!', html: "Si la medida de tu manga es Long, no olvides especificarlo enviando un correo a <strong>jcardenas@arturocalle.com</strong>.", icon: 'success', confirmButtonColor: "#E31A2A" });
+                                return Swal.fire({ title: '¡Tu pedido ha sido enviado exitosamente!', html: "Si la medida de tu manga es Long, no olvides especificarlo enviando un correo a <strong>contactenosdavivienda@arturocalle.com</strong>.", icon: 'success', confirmButtonColor: "#E31A2A" });
                             }
 
                             if (code === 200) {
                                 dispatch(setStatus({ status: "enviado" }));
-                                return Swal.fire({ title: '¡Tu pedido ha sido enviado exitosamente!', html: "Si la medida de tu manga es Long, no olvides especificarlo enviando un correo a <strong>jcardenas@arturocalle.com</strong>.", icon: 'success', confirmButtonColor: "#E31A2A" });
+                                return Swal.fire({ title: '¡Tu pedido ha sido enviado exitosamente!', html: "Si la medida de tu manga es Long, no olvides especificarlo enviando un correo a <strong>contactenosdavivienda@arturocalle.com</strong>.", icon: 'success', confirmButtonColor: "#E31A2A" });
                             }
 
                             if (code === 401) {
