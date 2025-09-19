@@ -51,7 +51,7 @@ const Home = () => {
 
           <span className={`${CustomClass({ component, version, customClass: "home-image-title" })}`}>Tallaje</span>
 
-          <p className={`${CustomClass({ component, version, customClass: "home-image-paragraph" })}`}>Nos hemos transformado, por eso te invitamos a consultar <strong>la nueva guía de tallas</strong> para seleccionar adecuadamente tus prendas, <a className={`${CustomClass({ component, version, customClass: "home-image-link" })}`} onClick={() => { navigate("/size-guide") }} href="#" target='_self' rel='noreferrer'>haz click aquí.</a></p>
+          <p className={`${CustomClass({ component, version, customClass: "home-image-paragraph" })}`}>Las tallas no tendrán cambios por lo tanto registra la talla que te quedó bien para este año, en caso de ser un colaborador nuevo te invitamos a consultar <strong>la nueva guía de tallas</strong> para seleccionar adecuadamente tus prendas, <a className={`${CustomClass({ component, version, customClass: "home-image-link" })}`} onClick={() => { navigate("/size-guide") }} href="#" target='_self' rel='noreferrer'>haz click aquí.</a></p>
         </div>
 
         {/* Tercer bloque */}
