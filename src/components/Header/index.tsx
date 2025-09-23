@@ -131,7 +131,7 @@ const Header: React.FC = () => {
 
 
     const hanldeHref = () => {
-        window.open("https://sites.google.com/davivienda.com/rojotu/preguntas-frecuentes-rojot%C3%BA/selecci%C3%B3n-de-prendas ", "_blank");
+        window.open("https://sites.google.com/davivienda.com/sitedebeneficios2024/cuido-mi-entorno/colecci%C3%B3n-rojot%C3%BA/colecci%C3%B3n-2026", "_blank");
     }
 
     useEffect(() => {
